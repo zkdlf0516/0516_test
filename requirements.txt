@@ -1,0 +1,5 @@
+numpy>=1.26,<2.3
+opencv-contrib-python>=4.8
+PyYAML>=6.0
+setuptools>=68,<76
+wheel>=0.42

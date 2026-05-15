@@ -1,0 +1,57 @@
+# Copy this file to config/local.yaml and edit the values for the real cell.
+
+database_path: ../data/vision_profiles.sqlite
+
+camera:
+  # source: usb | rtsp | image
+  source: usb
+  usb_index: 0
+  rtsp_url: "rtsp://user:password@192.168.0.10:554/stream1"
+  image_path: ""
+  width: 1280
+  height: 720
+  fps: 30
+  warmup_frames: 5
+
+marker:
+  # Runtime detection currently uses OpenCV's aruco module.
+  # AprilTag trials can use an AprilTag dictionary, for example DICT_APRILTAG_36h11.
+  family: aruco
+  dictionary: DICT_4X4_250
+  marker_size_m: 0.10
+
+charuco:
+  # ChArUco board used for camera calibration and optional hand-eye calibration.
+  dictionary: DICT_6X6_250
+  squares_x: 5
+  squares_y: 7
+  square_length_m: 0.04
+  marker_length_m: 0.02
+
+preprocess:
+  # Keep these false first. Enable one by one when the real plant image is harsh.
+  use_clahe: false
+  clahe_clip_limit: 2.0
+  clahe_tile_grid_size: 8
+  sharpen: false
+  adaptive_threshold: false
+
+runtime:
+  # Leave null to auto-select profile from detected marker IDs.
+  profile_name:
+  camera_calibration_id: default_camera
+  hand_eye_calibration_id: default_hand_eye
+  teach_samples: 20
+  # Number of frames averaged for each compute-once response.
+  # If a profile is selected, the program tries to collect this many samples
+  # for the profile's two marker IDs before computing the fused pair pose.
+  compute_samples: 5
+  max_marker_reprojection_error_px:
+
+limits:
+  max_xyz_mm: 100.0
+  max_rpy_deg: 3.0
+
+tolerance:
+  xyz_mm: 1.0
+  rpy_deg: 0.20

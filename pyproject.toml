@@ -1,0 +1,26 @@
+[project]
+name = "ar-robot-vision"
+version = "0.1.0"
+description = "Eye-in-hand AR marker vision correction for robot coupling workflows"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26,<2.3",
+    "opencv-contrib-python>=4.8",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+arv = "ar_robot_vision.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ar_robot_vision*"]
+
+[build-system]
+requires = ["setuptools>=68,<76", "wheel"]
+build-backend = "setuptools.build_meta"
